@@ -430,10 +430,12 @@ def mark_zones(rows, top, down):
 def _group(rows):
     n = len(rows)
     c = sum(1 for r in rows if r["correct"])
+    s = sum(1 for r in rows if r["safer_ok"])
     return {
         "n": n,
         "correct": c,
         "percent": round(100 * c / n) if n else 0,
+        "safer_percent": round(100 * s / n) if n else 0,
         "avg_conf": round(sum(r["confidence"] for r in rows) / n) if n else 0,
     }
 
@@ -444,6 +446,7 @@ def track_stats(results):
     home_wins = sum(1 for r in results if r["actual"] == "H")
     levels = [("Strong", "high"), ("Medium", "mid"), ("Close call", "low")]
     picks = [("Home win", "H"), ("Draw", "D"), ("Away win", "A")]
+    safers = ["Home or Draw", "Draw or Away"]
     return {
         "total": total,
         "correct": correct,
@@ -452,4 +455,5 @@ def track_stats(results):
         "safer_correct": sum(1 for r in results if r["safer_ok"]),
         "by_level": [dict(_group([r for r in results if r["level"] == k]), label=lb) for lb, k in levels],
         "by_pick": [dict(_group([r for r in results if r["pick_code"] == k]), label=lb) for lb, k in picks],
-            }
+        "by_safer": [dict(_group([r for r in results if r["safer"] == lb]), label=lb) for lb in safers],
+        }
