@@ -1,5 +1,5 @@
 /* Football Predictor service worker: fast repeat visits and offline fallback */
-const VERSION = "fp-v2";
+const VERSION = "fp-v3";
 const SHELL = ["/offline", "/assets/app.css", "/assets/app.js", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
