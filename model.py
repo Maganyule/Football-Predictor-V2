@@ -208,6 +208,9 @@ def analyse(cur_matches, prev_matches=None):
                     "confidence": conf,
                     "level": level_of(conf),
                     "correct": pick == actual,
+                    "safer": safer(probs)[0],
+                    "safer_pct": safer(probs)[1],
+                    "safer_ok": actual in (("H", "D") if probs[0] >= probs[2] else ("D", "A")),
                 }
             )
         update(mdl, hid, aid, hg, ag, t)
@@ -446,6 +449,7 @@ def track_stats(results):
         "correct": correct,
         "percent": round(100 * correct / total) if total else 0,
         "baseline": round(100 * home_wins / total) if total else 0,
+        "safer_correct": sum(1 for r in results if r["safer_ok"]),
         "by_level": [dict(_group([r for r in results if r["level"] == k]), label=lb) for lb, k in levels],
         "by_pick": [dict(_group([r for r in results if r["pick_code"] == k]), label=lb) for lb, k in picks],
-    }
+            }
