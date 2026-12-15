@@ -174,3 +174,12 @@ nav.bottom a.on { color: var(--green2); font-weight: 700; }
   body { max-width: 640px; margin: 0 auto; }
   nav.bottom { max-width: 640px; left: 50%; transform: translateX(-50%); }
 }
+/* safer option badge and home record strip */
+.picks { justify-content: flex-start; }
+.badge.safe { background: #2563eb; }
+.xg { margin-top: 8px; }
+.rec { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; text-decoration: none; color: var(--text); }
+.rec b { font-size: 15px; }
+.rec .sub3 { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.rec .go { color: var(--link); font-weight: 700; white-space: nowrap; }
+.sub-h { font-size: 13px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
