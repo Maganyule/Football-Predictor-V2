@@ -70,6 +70,7 @@ def pick_league(default="PL", allow_all=False):
 @app.route("/")
 def top():
     d = data.top_picks()
+    d["rec"] = data.record(data.MAIN)["stats"]
     return render_template("top.html", nav="top", title="Top picks", **d)
 
 
