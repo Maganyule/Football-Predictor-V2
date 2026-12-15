@@ -74,9 +74,9 @@
   <div class="nums"><span>Home {{ m.p_home }}%</span><span>Draw {{ m.p_draw }}%</span><span>Away {{ m.p_away }}%</span></div>
   <div class="picks">
     <span class="badge {{ m.level }}">{% if m.level == 'low' %}Close call: {% endif %}{{ m.pick }} {{ m.confidence }}%</span>
-    <span class="muted">Expected score {{ m.xg_home }} - {{ m.xg_away }}</span>
+    <span class="badge safe">🛡️ Safer: {{ m.safer }} {{ m.safer_pct }}%</span>
   </div>
-  <div class="safer">Safer option: {{ m.safer }} ({{ m.safer_pct }}%)</div>
+  <div class="muted xg">Expected score {{ m.xg_home }} - {{ m.xg_away }}</div>
   <div class="actions">
     {% if m.id and request.endpoint != 'match' %}<a class="more" href="/match/{{ code }}/{{ m.id }}">Details ›</a>{% else %}<span></span>{% endif %}
     <button class="act pin" type="button">📌 Save pick</button>
@@ -93,6 +93,7 @@
     <div class="score">{{ r.score }}</div>
     <div class="team">{% if r.away_crest %}<img class="crest sm" src="{{ r.away_crest }}" alt="" width="28" height="28" loading="lazy">{% endif %}<div class="nm"><span>{{ r.away }}</span></div></div>
   </div>
-    <div class="safer center">Safer option: {{ r.safer }} ({{ r.safer_pct }}%) {% if r.safer_ok %}✅{% else %}❌{% endif %}</div>
+  <div class="pick">Picked: {{ r.pick }} ({{ r.confidence }}%) {% if r.correct %}✅{% else %}❌{% endif %}</div>
+  <div class="pick"><span class="badge safe">🛡️ Safer: {{ r.safer }} {{ r.safer_pct }}% {% if r.safer_ok %}✅{% else %}❌{% endif %}</span></div>
 </article>
 {% endmacro %}
