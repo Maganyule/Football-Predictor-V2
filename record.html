@@ -9,7 +9,7 @@
 <div class="sum">
   <div class="big">{{ stats.percent }}%</div>
   <div>{{ stats.correct }} correct out of {{ stats.total }} matches{% if multi %} in {{ loaded }} league{{ 's' if loaded != 1 }}{% endif %}</div>
-  <div class="note">Random guessing: about 33%.<br>Always picking the home team: {{ stats.baseline }}%.</div>
+  <div class="note">Random guessing: about 33%.<br>Always picking the home team: {{ stats.baseline }}%.<br>Safer option (covers two results): right {{ (100 * stats.safer_correct / stats.total)|round|int }}% of the time.</div>
 </div>
 
 <h2 class="sec">By confidence level</h2>
