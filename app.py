@@ -8,7 +8,7 @@ from flask import Flask, Response, abort, jsonify, render_template, request, sen
 import data
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 app = Flask(__name__, template_folder=BASE, static_folder=None)
 app.jinja_env.trim_blocks = True
