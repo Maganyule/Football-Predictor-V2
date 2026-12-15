@@ -93,6 +93,6 @@
     <div class="score">{{ r.score }}</div>
     <div class="team">{% if r.away_crest %}<img class="crest sm" src="{{ r.away_crest }}" alt="" width="28" height="28" loading="lazy">{% endif %}<div class="nm"><span>{{ r.away }}</span></div></div>
   </div>
-  <div class="pick">Picked: {{ r.pick }} ({{ r.confidence }}%) {% if r.correct %}✅{% else %}❌{% endif %}</div>
+    <div class="safer center">Safer option: {{ r.safer }} ({{ r.safer_pct }}%) {% if r.safer_ok %}✅{% else %}❌{% endif %}</div>
 </article>
 {% endmacro %}
