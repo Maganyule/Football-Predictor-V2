@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, filters, skeleton %}
+{% block content %}
+<h1 class="pg">🔥 Top picks</h1>
+<p class="lead">The model's most confident picks for the next 7 days across the 5 biggest leagues. Confident does not mean certain. See the <a href="/record">Track record</a>.</p>
+{% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
+{% if picks %}{{ filters('top') }}{% endif %}
+<div id="list">
+{% for m in picks %}{{ card(m, m.code, m.league) }}{% endfor %}
+</div>
+{% if picks %}<p id="none" class="none">No matches fit these filters.</p>{% endif %}
+{% if loading %}{{ skeleton(0 if picks else 3, loading) }}{% elif not picks and not errors %}<p class="note">No matches in the next 7 days.</p>{% endif %}
+{% if updated %}<p class="note center">Data updated {{ updated|ago }}</p>{% endif %}
+{% endblock %}

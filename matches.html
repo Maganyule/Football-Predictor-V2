@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, filters, skeleton, league_chips, tabs %}
+{% block subhead %}
+<div class="sub">
+{{ tabs([{'key': 'up', 'label': '📅 Upcoming', 'href': '/matches?league=' ~ league}, {'key': 'res', 'label': '📊 Results', 'href': '/results?league=' ~ league}], 'up') }}
+{{ league_chips(league) }}
+</div>
+{% endblock %}
+{% block content %}
+{% if lg.state == 'ready' %}
+  {% set ups = lg.analysis.upcoming %}
+  {% if ups %}
+    {{ filters('upcoming') }}
+    <div id="list">
+    {% for m in ups %}{{ card(m, league) }}{% endfor %}
+    </div>
+    <p id="none" class="none">No matches fit these filters.</p>
+  {% else %}
+    <p class="note">No upcoming matches found for {{ lg.name }}. The season may be over or on a break.</p>
+  {% endif %}
+  <p class="note center">Data updated {{ lg.updated|ago }}</p>
+{% elif lg.state == 'loading' %}
+  {{ skeleton(4) }}
+{% else %}
+  <p class="err">{{ lg.error }}</p>
+{% endif %}
+{% endblock %}

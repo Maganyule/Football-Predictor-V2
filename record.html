@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import skeleton, league_chips %}
+{% block subhead %}<div class="sub">{{ league_chips(league, with_all=True) }}</div>{% endblock %}
+{% block content %}
+<h1 class="pg">🏆 Track record</h1>
+<p class="lead">How the model would have done on past matches. Each match is predicted using only the games played <b>before</b> it. This is a backtest, not a record of live tips. For live tracking, use <a href="/picks">My picks</a>.</p>
+{% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
+{% if stats %}
+<div class="sum">
+  <div class="big">{{ stats.percent }}%</div>
+  <div>{{ stats.correct }} correct out of {{ stats.total }} matches{% if multi %} in {{ loaded }} league{{ 's' if loaded != 1 }}{% endif %}</div>
+  <div class="note">Random guessing: about 33%.<br>Always picking the home team: {{ stats.baseline }}%.</div>
+</div>
+
+<h2 class="sec">By confidence level</h2>
+{% for g in stats.by_level %}
+<div class="trow">
+  <div class="tl"><b>{{ g.label }}{% if g.n and g.n < 30 %}<em class="small">small sample</em>{% endif %}</b><span>{% if g.n %}{{ g.n }} matches · model said ~{{ g.avg_conf }}%{% else %}no matches yet{% endif %}</span></div>
+  <div class="tb"><i style="width:{{ g.percent }}%"></i></div>
+  <div class="tp">{% if g.n %}{{ g.percent }}%{% else %}-{% endif %}</div>
+</div>
+{% endfor %}
+<p class="note">If "Strong" is clearly higher than "Close call", the confidence labels mean something.</p>
+
+<h2 class="sec">By type of pick</h2>
+{% for g in stats.by_pick %}
+<div class="trow">
+  <div class="tl"><b>{{ g.label }}{% if g.n and g.n < 30 %}<em class="small">small sample</em>{% endif %}</b><span>{% if g.n %}picked {{ g.n }} times{% else %}never picked{% endif %}</span></div>
+  <div class="tb"><i style="width:{{ g.percent }}%"></i></div>
+  <div class="tp">{% if g.n %}{{ g.percent }}%{% else %}-{% endif %}</div>
+</div>
+{% endfor %}
+<p class="note">Draws are hard to predict, so the model rarely picks them.</p>
+
+{% if multi and per_league|length > 1 %}
+<h2 class="sec">By league</h2>
+{% for g in per_league %}
+<div class="trow">
+  <div class="tl"><b>{{ g.name }}</b><span>{{ g.n }} matches</span></div>
+  <div class="tb"><i style="width:{{ g.percent }}%"></i></div>
+  <div class="tp">{{ g.percent }}%</div>
+</div>
+{% endfor %}
+{% endif %}
+{% endif %}
+{% if loading %}{{ skeleton(0 if stats else 2, loading) }}{% endif %}
+{% if not stats and not loading and not errors %}<p class="note">Not enough finished matches yet.</p>{% endif %}
+{% endblock %}

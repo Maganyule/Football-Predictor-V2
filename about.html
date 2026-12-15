@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="doc">
+<h1>How it works</h1>
+<p class="lead">Football Predictor turns past results into match probabilities. It shows you its numbers and its mistakes openly.</p>
+
+<h2>What you see on a match card</h2>
+<ul>
+  <li><b>The coloured bar and percentages:</b> the chance of a home win, a draw and an away win.</li>
+  <li><b>Pick:</b> the most likely result.</li>
+  <li><b>Expected score:</b> the average number of goals the model expects from each team.</li>
+  <li><b>Safer option:</b> a double chance, such as "Home or Draw". It is more likely to happen but covers two results.</li>
+  <li><b>W / D / L squares:</b> each team's last 5 results.</li>
+  <li><b>☆ star:</b> follow a team. Their matches appear under Mine.</li>
+  <li><b>📌 Save pick:</b> keep the model's pick and see later if it was right.</li>
+</ul>
+
+<h2>How a prediction is made</h2>
+<ol>
+  <li>The app reads the match results for the league, including last season when it is available.</li>
+  <li>Each team gets an attack score and a defence score from the goals it scores and concedes. Recent matches count more than old ones.</li>
+  <li>The model combines both teams, adds the usual home advantage, and works out how likely each score is.</li>
+  <li>Adding up those scores gives the chances of a home win, a draw and an away win.</li>
+  <li>The result is nudged slightly toward the league's normal rates, so the model is not overconfident.</li>
+</ol>
+
+<h2>What the labels mean</h2>
+<div class="box">
+  <p><b>Strong</b> means the top result is 55% or more likely.<br>
+  <b>Medium</b> means 45% to 54%.<br>
+  <b>Close call</b> means below 45%, so the match is hard to call.</p>
+</div>
+
+<h2>What it cannot know</h2>
+<p>The model only uses goals. It does not know about injuries, suspensions, line-ups, weather, travel or a change of coach. Football also has a lot of luck, so even the best models are wrong often. The <a href="/record">Track record</a> page shows how the model really performs.</p>
+
+<h2>Where the data comes from</h2>
+<p>Match data comes from football-data.org. This app is not connected to any club, league or betting company.</p>
+</div>
+{% endblock %}

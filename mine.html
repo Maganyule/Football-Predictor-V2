@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, skeleton, tabs %}
+{% block subhead %}
+<div class="sub">
+{{ tabs([{'key': 'teams', 'label': '⭐ My teams', 'href': '/mine'}, {'key': 'picks', 'label': '📌 My picks', 'href': '/picks'}], tab) }}
+</div>
+{% endblock %}
+{% block content %}
+<div id="mine" data-ids="{{ ids|join(',') }}"></div>
+<div id="favbox" class="box" hidden></div>
+{% if ids %}
+  {% if matches %}
+    <div id="list">
+    {% for m in matches %}{{ card(m, m.code, m.league) }}{% endfor %}
+    </div>
+    {% if updated %}<p class="note center">Data updated {{ updated|ago }}</p>{% endif %}
+  {% elif loading %}
+    {{ skeleton(2) }}
+  {% else %}
+    <p class="note">No upcoming matches found for your teams. They may be on a break, or play in a league that is not loaded yet.</p>
+  {% endif %}
+{% else %}
+  <div class="empty" id="empty">
+    <div class="big-emoji">⭐</div>
+    <h2>Follow your teams</h2>
+    <p>Tap the ☆ star next to any team name. Their upcoming matches will show up here. Your teams are saved on this phone only.</p>
+    <p><a class="btn" href="/matches">Browse matches</a></p>
+  </div>
+{% endif %}
+{% endblock %}

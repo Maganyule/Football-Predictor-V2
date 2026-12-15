@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import skeleton, league_chips %}
+{% block subhead %}<div class="sub">{{ league_chips(league) }}</div>{% endblock %}
+{% block content %}
+<h1 class="pg">📋 League table</h1>
+{% if t.state == 'ready' %}
+  {% if t.rows %}
+  <div class="tbl">
+    <div class="tr head"><div class="c">#</div><div>Team</div><div class="c">P</div><div class="c">W</div><div class="c">D</div><div class="c">L</div><div class="c">GD</div><div class="c">Pts</div></div>
+    {% for r in t.rows %}
+    <div class="tr {{ r.zone }}">
+      <div class="c">{{ r.pos }}</div>
+      <div class="tm">{% if r.crest %}<img src="{{ r.crest }}" alt="" width="20" height="20" loading="lazy">{% endif %}<span>{{ r.team }}</span></div>
+      <div class="c">{{ r.played }}</div><div class="c">{{ r.won }}</div><div class="c">{{ r.draw }}</div><div class="c">{{ r.lost }}</div>
+      <div class="c">{{ r.gd }}</div><div class="pts">{{ r.pts }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="legend">
+    {% if t.cfg.top %}<span class="g">▌</span> {{ t.cfg.top_label }} &nbsp; {% endif %}
+    {% if t.cfg.down %}<span class="r">▌</span> Relegation zone (bottom {{ t.cfg.down }}){% endif %}<br>
+    {% if t.source == 'official' %}Official table from football-data.org.{% else %}Calculated from match results. Points deductions are not included.{% endif %}
+  </div>
+  {% else %}
+  <p class="note">No table available yet.</p>
+  {% endif %}
+  <p class="note center">Data updated {{ t.updated|ago }}</p>
+{% elif t.state == 'loading' %}
+  {{ skeleton(3) }}
+{% else %}
+  <p class="err">{{ t.error }}</p>
+{% endif %}
+{% endblock %}

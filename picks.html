@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tabs %}
+{% block subhead %}
+<div class="sub">
+{{ tabs([{'key': 'teams', 'label': '⭐ My teams', 'href': '/mine'}, {'key': 'picks', 'label': '📌 My picks', 'href': '/picks'}], tab) }}
+</div>
+{% endblock %}
+{% block content %}
+<h1 class="pg">📌 My picks</h1>
+<p class="lead">Tap <b>📌 Save pick</b> on any match to keep the model's pick here. When the match is finished, the result is checked for you. This is a live record, saved on this phone only.</p>
+<div id="picksum" class="sum" hidden></div>
+<div id="pickslist"></div>
+<div id="pickempty" class="empty" hidden>
+  <div class="big-emoji">📌</div>
+  <h2>No saved picks yet</h2>
+  <p>Open a match and tap Save pick. Come back after the match to see if the model was right.</p>
+  <p><a class="btn" href="/">See top picks</a></p>
+</div>
+{% endblock %}

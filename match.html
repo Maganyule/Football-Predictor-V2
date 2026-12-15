@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, skeleton %}
+{% block content %}
+<a class="back" href="/matches?league={{ league }}">‹ Back to matches</a>
+{% if lg.state == 'loading' %}
+  {{ skeleton(2) }}
+{% elif lg.state == 'error' %}
+  <p class="err">{{ lg.error }}</p>
+{% elif not m %}
+  <p class="note">This match could not be found. It may already have been played.</p>
+{% else %}
+  {{ card(m, league, lg.name) }}
+
+  <h2 class="sec">Most likely scores</h2>
+  <div class="chip-row">
+    {% for s in m.top_scores %}<div class="sc"><b>{{ s.score }}</b><span>{{ s.pct }}%</span></div>{% endfor %}
+  </div>
+
+  <h2 class="sec">Goals</h2>
+  <div class="mk"><div>3 or more goals</div><div class="tb"><i style="width:{{ m.over25 }}%"></i></div><div class="tp">{{ m.over25 }}%</div></div>
+  <div class="mk"><div>Both teams score</div><div class="tb"><i style="width:{{ m.btts }}%"></i></div><div class="tp">{{ m.btts }}%</div></div>
+  <p class="note">Model estimates from past goals, not bookmaker odds.</p>
+
+  <h2 class="sec">Recent form</h2>
+  <div class="two">
+    <div class="fcol">
+      <h3>{{ m.home }}</h3>
+      {% for r in m.home_recent %}<div class="fr"><i class="res f{{ r.res }}">{{ r.res }}</i><span class="opp">{{ r.venue }} · {{ r.opp }}</span><b>{{ r.score }}</b></div>{% else %}<div class="avg">No recent matches found.</div>{% endfor %}
+      <div class="avg">Last 10: scores {{ m.home_for }}, concedes {{ m.home_against }} per game</div>
+    </div>
+    <div class="fcol">
+      <h3>{{ m.away }}</h3>
+      {% for r in m.away_recent %}<div class="fr"><i class="res f{{ r.res }}">{{ r.res }}</i><span class="opp">{{ r.venue }} · {{ r.opp }}</span><b>{{ r.score }}</b></div>{% else %}<div class="avg">No recent matches found.</div>{% endfor %}
+      <div class="avg">Last 10: scores {{ m.away_for }}, concedes {{ m.away_against }} per game</div>
+    </div>
+  </div>
+
+  <h2 class="sec">Head to head <span class="muted">(this season and last)</span></h2>
+  {% if m.h2h.total %}
+    <p class="note">{{ m.home }}: {{ m.h2h.won }} won, {{ m.h2h.drawn }} drawn, {{ m.h2h.lost }} lost in {{ m.h2h.total }} meeting{{ 's' if m.h2h.total != 1 }}.</p>
+    {% for r in m.h2h.rows %}
+    <div class="hr"><div class="when" data-utc="{{ r.date }}">{{ r.date }}</div>{{ r.home }} <b>{{ r.score }}</b> {{ r.away }}</div>
+    {% endfor %}
+  {% else %}
+    <p class="note">No meetings found in the data we have.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

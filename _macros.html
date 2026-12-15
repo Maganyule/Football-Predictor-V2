@@ -1,0 +1,98 @@
+{% macro chip(group, value, label, on=False) -%}
+<button type="button" data-group="{{ group }}" data-value="{{ value }}"{% if on %} class="on"{% endif %}>{{ label }}</button>
+{%- endmacro %}
+
+{% macro tabs(items, active) %}
+<div class="tabs">
+  {% for it in items %}<a href="{{ it.href }}" class="{% if it.key == active %}on{% endif %}">{{ it.label }}</a>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro league_chips(current, with_all=False) %}
+<div class="leagues">
+  {% if with_all %}<a href="{{ request.path }}?league=ALL" class="{% if current == 'ALL' %}on{% endif %}">All leagues</a>{% endif %}
+  {% for l in leagues %}<a href="{{ request.path }}?league={{ l.code }}" class="{% if l.code == current %}on{% endif %}">{{ l.name }}</a>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro skeleton(n=3, names=none) %}
+<div class="skel-wrap" data-autorefresh="4000">
+  {% for i in range(n) %}<div class="card skel"><div class="sk s1"></div><div class="sk s2"></div><div class="sk s3"></div></div>{% endfor %}
+  <p class="note center">Getting the latest match data{% if names %} for {{ names|join(', ') }}{% endif %}. The first load can take up to a minute. This page updates by itself.</p>
+</div>
+{% endmacro %}
+
+{% macro filters(kind) %}
+<input id="q" class="search" type="search" placeholder="🔍 Search a team..." autocomplete="off">
+<details class="filters">
+  <summary>⚙️ Filters &amp; sort</summary>
+  {% if kind == 'upcoming' or kind == 'top' %}
+  <div class="grp">When</div>
+  <div class="chips">{{ chip('when', 'all', 'All', True) }}{{ chip('when', 'today', 'Today') }}{% if kind == 'upcoming' %}{{ chip('when', 'week', 'Next 7 days') }}{% endif %}</div>
+  {% endif %}
+  {% if kind == 'results' %}
+  <div class="grp">Result</div>
+  <div class="chips">{{ chip('result', 'all', 'All', True) }}{{ chip('result', 'ok', 'Correct ✅') }}{{ chip('result', 'bad', 'Wrong ❌') }}</div>
+  {% endif %}
+  <div class="grp">Prediction</div>
+  <div class="chips">{{ chip('pick', 'all', 'All', True) }}{{ chip('pick', 'home', 'Home win') }}{{ chip('pick', 'draw', 'Draw') }}{{ chip('pick', 'away', 'Away win') }}</div>
+  <div class="grp">Confidence</div>
+  <div class="chips">{{ chip('level', 'all', 'All', True) }}{{ chip('level', 'high', 'Strong') }}{{ chip('level', 'mid', 'Medium') }}{{ chip('level', 'low', 'Close call') }}</div>
+  {% if kind != 'results' %}
+  <div class="grp">Teams</div>
+  <div class="chips">{{ chip('mine', 'all', 'All', True) }}{{ chip('mine', 'mine', '⭐ My teams') }}</div>
+  {% endif %}
+  <div class="grp">Sort by</div>
+  <div class="chips">
+    {% if kind == 'top' %}{{ chip('sort', 'orig', 'Best picks', True) }}{{ chip('sort', 'date', 'Soonest') }}
+    {% elif kind == 'results' %}{{ chip('sort', 'orig', 'Newest first', True) }}{{ chip('sort', 'conf', 'Most confident') }}
+    {% else %}{{ chip('sort', 'orig', 'Soonest', True) }}{{ chip('sort', 'conf', 'Most confident') }}{% endif %}
+  </div>
+  <button type="button" id="clear" class="clear">Clear filters</button>
+</details>
+<div id="count" class="count"></div>
+{% endmacro %}
+
+{% macro team_block(name, crest, tid, form) %}
+<div class="team">
+  {% if crest %}<img class="crest" src="{{ crest }}" alt="" width="40" height="40" loading="lazy">{% else %}<span class="crest ph"></span>{% endif %}
+  <div class="nm"><span>{{ name }}</span><button class="fav" type="button" data-tid="{{ tid }}" data-name="{{ name }}" aria-label="Follow {{ name }}">☆</button></div>
+  <div class="form">{% for c in form %}<i class="f{{ c }}">{{ c }}</i>{% endfor %}</div>
+</div>
+{% endmacro %}
+
+{% macro card(m, code, league_name='') %}
+{% set share = '⚽ ' ~ m.home ~ ' vs ' ~ m.away ~ ' | ' ~ m.pick ~ ' ' ~ m.confidence ~ '% (Home ' ~ m.p_home ~ '%, Draw ' ~ m.p_draw ~ '%, Away ' ~ m.p_away ~ '%)' %}
+<article class="card match" data-search="{{ (m.home ~ ' ' ~ m.away ~ ' ' ~ league_name)|lower }}" data-date="{{ m.date }}" data-pick="{{ m.pick_key }}" data-level="{{ m.level }}" data-conf="{{ m.confidence }}" data-hid="{{ m.home_id }}" data-aid="{{ m.away_id }}" data-mid="{{ m.id }}" data-code="{{ code }}" data-home="{{ m.home }}" data-away="{{ m.away }}" data-pickc="{{ m.pick_code }}" data-pickl="{{ m.pick }}" data-share="{{ share }}" data-path="/match/{{ code }}/{{ m.id }}">
+  <div class="when">{% if league_name %}<b class="lg">{{ league_name }}</b> · {% endif %}<span data-utc="{{ m.date }}">{{ m.date }}</span>{% if m.matchday and not league_name %} · Matchday {{ m.matchday }}{% endif %}</div>
+  <div class="row">
+    {{ team_block(m.home, m.home_crest, m.home_id, m.home_form) }}
+    <div class="vs">vs</div>
+    {{ team_block(m.away, m.away_crest, m.away_id, m.away_form) }}
+  </div>
+  <div class="bar"><i class="h" style="width:{{ m.p_home }}%"></i><i class="d" style="width:{{ m.p_draw }}%"></i><i class="a" style="width:{{ m.p_away }}%"></i></div>
+  <div class="nums"><span>Home {{ m.p_home }}%</span><span>Draw {{ m.p_draw }}%</span><span>Away {{ m.p_away }}%</span></div>
+  <div class="picks">
+    <span class="badge {{ m.level }}">{% if m.level == 'low' %}Close call: {% endif %}{{ m.pick }} {{ m.confidence }}%</span>
+    <span class="muted">Expected score {{ m.xg_home }} - {{ m.xg_away }}</span>
+  </div>
+  <div class="safer">Safer option: {{ m.safer }} ({{ m.safer_pct }}%)</div>
+  <div class="actions">
+    {% if m.id and request.endpoint != 'match' %}<a class="more" href="/match/{{ code }}/{{ m.id }}">Details ›</a>{% else %}<span></span>{% endif %}
+    <button class="act pin" type="button">📌 Save pick</button>
+    <button class="act share" type="button">📤 Share</button>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro result_card(r) %}
+<article class="card result {{ 'ok' if r.correct else 'bad' }}" data-search="{{ (r.home ~ ' ' ~ r.away)|lower }}" data-date="{{ r.date }}" data-pick="{{ r.pick_key }}" data-level="{{ r.level }}" data-conf="{{ r.confidence }}" data-result="{{ 'ok' if r.correct else 'bad' }}">
+  <div class="when" data-utc="{{ r.date }}">{{ r.date }}</div>
+  <div class="row">
+    <div class="team">{% if r.home_crest %}<img class="crest sm" src="{{ r.home_crest }}" alt="" width="28" height="28" loading="lazy">{% endif %}<div class="nm"><span>{{ r.home }}</span></div></div>
+    <div class="score">{{ r.score }}</div>
+    <div class="team">{% if r.away_crest %}<img class="crest sm" src="{{ r.away_crest }}" alt="" width="28" height="28" loading="lazy">{% endif %}<div class="nm"><span>{{ r.away }}</span></div></div>
+  </div>
+  <div class="pick">Picked: {{ r.pick }} ({{ r.confidence }}%) {% if r.correct %}✅{% else %}❌{% endif %}</div>
+</article>
+{% endmacro %}

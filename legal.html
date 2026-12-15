@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="doc">
+<h1>Legal</h1>
+<p class="lead">Last updated: December 2026</p>
+<p><a href="#disclaimer">Disclaimer</a> · <a href="#help">Get help</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></p>
+
+<h2 id="disclaimer">Disclaimer</h2>
+<p>Football Predictor is for information and entertainment only. It does not take bets, it does not give financial advice, and it does not promise any result. Predictions are statistical estimates and they can be wrong. You are responsible for any decision you make. Never gamble money you cannot afford to lose.</p>
+<p>You must be 18 or older to use this app.</p>
+
+<h2 id="help">Gambling problem? Get help</h2>
+<div class="box">
+  <p>If gambling is causing you or someone you know problems, free and confidential help is available in South Africa:</p>
+  <ul>
+    <li>Toll-free helpline: <b>0800 006 008</b> (24 hours a day)</li>
+    <li>SMS or WhatsApp: <b>076 675 0710</b></li>
+    <li>Website: responsiblegambling.org.za</li>
+  </ul>
+  <p>These are run by the South African Responsible Gambling Foundation. If you are in another country, search for your national gambling helpline.</p>
+</div>
+
+<h2 id="privacy">Privacy policy</h2>
+<ul>
+  <li>This app has no accounts and does not ask for your name, email or phone number.</li>
+  <li>Your teams, saved picks, theme choice and the 18+ notice are stored in your own browser, on your device only. They are not sent to us. You can clear them in your browser settings.</li>
+  <li>The app is hosted on Render. Like most websites, the host may keep basic technical logs, such as your IP address and the time of your visit.</li>
+  <li>Team badges and match data come from football-data.org. When your device loads a badge, football-data.org can see your IP address.</li>
+  <li>We do not sell your data. If we add advertising or analytics in the future, we will update this page first.</li>
+</ul>
+{% if contact %}<p>Questions about privacy? Contact: {{ contact }}</p>{% endif %}
+
+<h2 id="terms">Terms of use</h2>
+<ul>
+  <li>You use this app at your own risk. We give no guarantee that predictions or data are correct, complete or up to date.</li>
+  <li>We are not responsible for any loss, including money lost from betting.</li>
+  <li>The app may change, stop working or be removed at any time.</li>
+  <li>Team names and badges belong to their owners. This app is not connected to any club, league or betting company.</li>
+  <li>Please do not copy or resell the app's content without permission.</li>
+</ul>
+{% if contact %}<p>Contact: {{ contact }}</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Football match predictions for the top leagues, with an honest track record.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>{% if title %}{{ title }} · {% endif %}{{ site }}</title>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("fp-theme");
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/assets/app.css?v={{ version }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/icon.svg" alt="" width="34" height="34"><span>Football Predictor</span></a>
+  <div class="tools">
+    <button id="install" class="btn-s" type="button" hidden>Install</button>
+    <button id="theme" class="icon-btn" type="button" aria-label="Change theme">🌓</button>
+  </div>
+</header>
+{% block subhead %}{% endblock %}
+<main>
+<div id="age" class="age" hidden>
+  <div><b>18+ only.</b> These are statistical estimates, not betting tips or guarantees. If gambling is causing you problems, call the free helpline 0800 006 008 (South Africa). <a href="/legal#help">More help</a></div>
+  <button type="button" id="ageok">OK</button>
+</div>
+{% block content %}{% endblock %}
+<p class="note center">Predictions are estimates from past goals data. They are not guaranteed. Never bet money you cannot afford to lose.</p>
+</main>
+<footer>
+  <div><a href="/about">How it works</a> · <a href="/legal">Legal</a> · <a href="/legal#privacy">Privacy</a></div>
+  <div>Match data: football-data.org · 18+ · Play responsibly</div>
+</footer>
+{% include "_nav.html" %}
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/assets/app.js?v={{ version }}" defer></script>
+</body>
+</html>
