@@ -9,7 +9,7 @@
 <div class="sum">
   <div class="big">{{ stats.percent }}%</div>
   <div>{{ stats.correct }} correct out of {{ stats.total }} matches{% if multi %} in {{ loaded }} league{{ 's' if loaded != 1 }}{% endif %}</div>
-  <div class="note">Random guessing: about 33%.<br>Always picking the home team: {{ stats.baseline }}%.<br>Safer option (covers two results): right {{ (100 * stats.safer_correct / stats.total)|round|int }}% of the time.</div>
+  <div class="note">Random guessing: about 33%.<br>Always picking the home team: {{ stats.baseline }}%.</div>
 </div>
 
 <h2 class="sec">By confidence level</h2>
@@ -31,6 +31,29 @@
 </div>
 {% endfor %}
 <p class="note">Draws are hard to predict, so the model rarely picks them.</p>
+
+<h2 class="sec">🛡️ Safer option</h2>
+<div class="sum">
+  <div class="big">{{ (100 * stats.safer_correct / stats.total)|round|int }}%</div>
+  <div>{{ stats.safer_correct }} correct out of {{ stats.total }} matches</div>
+  <div class="note">The safer option covers two results ("Home or Draw" or "Draw or Away"), so it is right more often than the main pick. It is not a better prediction, just a wider one.</div>
+</div>
+<h3 class="sub-h">By confidence level</h3>
+{% for g in stats.by_level %}
+<div class="trow">
+  <div class="tl"><b>{{ g.label }}</b><span>{% if g.n %}{{ g.n }} matches{% else %}no matches yet{% endif %}</span></div>
+  <div class="tb"><i style="width:{{ g.safer_percent }}%"></i></div>
+  <div class="tp">{% if g.n %}{{ g.safer_percent }}%{% else %}-{% endif %}</div>
+</div>
+{% endfor %}
+<h3 class="sub-h">By type</h3>
+{% for g in stats.by_safer %}
+<div class="trow">
+  <div class="tl"><b>{{ g.label }}</b><span>{% if g.n %}used {{ g.n }} times{% else %}never used{% endif %}</span></div>
+  <div class="tb"><i style="width:{{ g.safer_percent }}%"></i></div>
+  <div class="tp">{% if g.n %}{{ g.safer_percent }}%{% else %}-{% endif %}</div>
+</div>
+{% endfor %}
 
 {% if multi and per_league|length > 1 %}
 <h2 class="sec">By league</h2>
