@@ -9,11 +9,12 @@
 {% block content %}
 {% if lg.state == 'ready' %}
   {% set s = lg.analysis.summary %}
+  {% set sok = lg.analysis.results|selectattr('safer_ok')|list|length %}
   {% if s.total %}
   <div class="sum">
     <div class="big">{{ s.percent }}%</div>
     <div>{{ s.correct }} correct out of {{ s.total }} matches this season</div>
-    <div class="note">Guessing at random gets about 33%.<br>Always picking the home team would have got {{ s.baseline }}%.{% if s.last_season %}<br>The model also learned from last season.{% endif %}</div>
+    <div class="note">Guessing at random gets about 33%.<br>Always picking the home team would have got {{ s.baseline }}%.<br>The safer option (it covers two results) was right {{ (100 * sok / s.total)|round|int }}% of the time.{% if s.last_season %}<br>The model also learned from last season.{% endif %}</div>
   </div>
   {{ filters('results') }}
   <div id="list">
