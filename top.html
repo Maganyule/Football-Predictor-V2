@@ -3,6 +3,12 @@
 {% block content %}
 <h1 class="pg">🔥 Top picks</h1>
 <p class="lead">The model's most confident picks for the next 7 days across the 5 biggest leagues. Confident does not mean certain. See the <a href="/record">Track record</a>.</p>
+{% if rec and rec.total %}
+<a class="rec" href="/record">
+  <div><b>🏆 Track record: {{ rec.percent }}% correct</b><div class="sub3">🛡️ Safer option right {{ (100 * rec.safer_correct / rec.total)|round|int }}% · {{ rec.total }} matches tested</div></div>
+  <span class="go">See ›</span>
+</a>
+{% endif %}
 {% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
 {% if picks %}{{ filters('top') }}{% endif %}
 <div id="list">
